@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bullmq-proxy-client"
+version = "0.1.0"
+description = "Async Python client for BullMQ Proxy"
+readme = "README.md"
+authors = [
+    {name = "Taskforce.sh Inc.", email = "manast@taskforce.sh"},
+]
+license = {text = "MIT"}
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Framework :: AsyncIO",
+]
+keywords = ["bullmq", "proxy", "queue", "websocket", "asyncio"]
+dependencies = [
+    "websockets >=12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest >=8.0",
+    "pytest-asyncio >=0.23",
+]
+
+[project.urls]
+Homepage = "https://github.com/taskforcesh/bullmq-proxy"
+"Bug Tracker" = "https://github.com/taskforcesh/bullmq-proxy/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
